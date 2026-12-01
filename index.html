@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balcão – PDV</title>
+  <meta name="description" content="PDV simples para loja pequena: código de barras, estoque, troco, Pix e fechamento do caixa.">
+  <meta name="theme-color" content="#0F3D2E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3D2E'/%3E%3Cpath d='M8 9h16v14l-2.7-1.6L18.7 23 16 21.4 13.3 23l-2.6-1.6L8 23z' fill='%23fff'/%3E%3Crect x='11' y='13' width='10' height='2' fill='%23F5B700'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="marca">Balcão</span>
+    <nav class="abas" role="tablist" aria-label="Seções">
+      <button role="tab" id="aba-vender" aria-selected="true" aria-controls="painel-vender">Vender</button>
+      <button role="tab" id="aba-produtos" aria-selected="false" aria-controls="painel-produtos">Produtos</button>
+      <button role="tab" id="aba-caixa" aria-selected="false" aria-controls="painel-caixa">Caixa do dia</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VENDER -->
+    <section id="painel-vender" role="tabpanel" aria-labelledby="aba-vender" class="vender">
+      <div class="entrada">
+        <form id="f-codigo" class="codigo" autocomplete="off">
+          <label for="codigo">Código de barras ou nome do produto <kbd>F2</kbd></label>
+          <div class="campo-codigo">
+            <input id="codigo" inputmode="search" placeholder="Passe o leitor ou digite" autofocus>
+            <input id="qtd" type="number" min="1" max="9999" value="1" aria-label="Quantidade">
+            <button type="submit">Adicionar</button>
+          </div>
+          <p id="msg" class="msg" role="status" aria-live="polite"></p>
+        </form>
+        <ul id="resultados" class="resultados" aria-label="Produtos encontrados"></ul>
+      </div>
+
+      <aside class="cupom" aria-labelledby="t-cupom">
+        <h2 id="t-cupom" class="cupom-titulo">Cupom</h2>
+        <ol id="itens" class="itens"></ol>
+        <p id="cupom-vazio" class="vazio">Nenhum item ainda. Passe o primeiro produto no leitor.</p>
+        <div class="contas">
+          <div><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+          <div class="linha-desconto">
+            <label for="desconto">Desconto</label>
+            <input id="desconto" inputmode="decimal" placeholder="0,00 ou 10%">
+          </div>
+          <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+        </div>
+        <fieldset class="pagamento">
+          <legend>Pagamento <kbd>F4</kbd></legend>
+          <div class="formas">
+            <label><input type="radio" name="pag" value="dinheiro" checked> Dinheiro</label>
+            <label><input type="radio" name="pag" value="pix"> Pix</label>
+            <label><input type="radio" name="pag" value="debito"> Débito</label>
+            <label><input type="radio" name="pag" value="credito"> Crédito</label>
+          </div>
+          <label class="recebido" id="caixa-recebido">Recebido
+            <input id="recebido" inputmode="decimal" placeholder="0,00">
+          </label>
+          <p id="troco-previa" class="troco-previa"></p>
+        </fieldset>
+        <div class="acoes-cupom">
+          <button id="b-limpar" type="button" class="secundario">Limpar <kbd>Esc</kbd></button>
+          <button id="b-cobrar" type="button" class="cobrar">Cobrar</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="painel-produtos" role="tabpanel" aria-labelledby="aba-produtos" hidden class="produtos">
+      <form id="f-produto" class="f-produto" autocomplete="off">
+        <h2 id="t-form-produto">Novo produto</h2>
+        <input type="hidden" name="id">
+        <label>Código de barras<input name="codigo" required maxlength="40"></label>
+        <label>Nome<input name="nome" required maxlength="80"></label>
+        <div class="dupla">
+          <label>Preço<input name="preco" inputmode="decimal" required placeholder="0,00"></label>
+          <label>Estoque<input name="estoque" type="number" min="0" value="0"></label>
+        </div>
+        <p class="msg" role="alert"></p>
+        <div class="dupla">
+          <button type="submit">Salvar produto</button>
+          <button type="reset" class="secundario">Cancelar</button>
+        </div>
+      </form>
+      <div class="tabela-produtos">
+        <input id="busca-produtos" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+        <div class="rolar"><table>
+          <thead><tr><th>Código</th><th>Produto</th><th class="n">Preço</th><th class="n">Estoque</th><th><span class="sr">Ações</span></th></tr></thead>
+          <tbody id="lista-produtos"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- CAIXA DO DIA -->
+    <section id="painel-caixa" role="tabpanel" aria-labelledby="aba-caixa" hidden class="caixa">
+      <div class="caixa-topo">
+        <h2>Fechamento do caixa</h2>
+        <input id="dia" type="date" aria-label="Dia">
+      </div>
+      <div id="resumo-caixa" class="resumo-caixa"></div>
+      <div class="dupla-col">
+        <div><h3>Mais vendidos</h3><ol id="mais-vendidos" class="ranking"></ol></div>
+        <div><h3>Últimas vendas</h3><ul id="ultimas" class="ultimas"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="d-venda" aria-labelledby="t-venda">
+    <h2 id="t-venda">Venda concluída</h2>
+    <div id="venda-detalhe"></div>
+    <button id="b-nova" type="button" class="cobrar" autofocus>Nova venda</button>
+  </dialog>
+
+  <footer class="rodape">Projeto de portfólio · <a href="https://github.com/pefalne/balcao-pdv">código aberto</a> · <a href="/api/docs">API</a></footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
