@@ -1,5 +1,7 @@
 # Balcão – PDV
 
+[![CI](https://img.shields.io/github/actions/workflow/status/pefalne/balcao-pdv/ci.yml?branch=main&label=CI)](https://github.com/pefalne/balcao-pdv/actions/workflows/ci.yml) [![CodeQL](https://img.shields.io/github/actions/workflow/status/pefalne/balcao-pdv/codeql.yml?branch=main&label=CodeQL)](https://github.com/pefalne/balcao-pdv/actions/workflows/codeql.yml)
+
 PDV (ponto de venda) simples para loja pequena, feito em **Python (FastAPI)**: leitor de código de barras, estoque, desconto, troco com sugestão de cédulas, Pix copia e cola e fechamento do caixa do dia.
 
 ![Tela de venda do Balcão](docs/venda.png)

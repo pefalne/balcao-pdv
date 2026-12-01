@@ -1,0 +1,12 @@
+codigo:
+  - changed-files:
+      - any-glob-to-any-file: ['*.js', '*.mjs', '*.ts', '*.py', 'src/**', 'scripts/**', 'app/**', 'api/**']
+testes:
+  - changed-files:
+      - any-glob-to-any-file: ['test/**', 'tests/**']
+documentacao:
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'docs/**']
+automacao:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**']
