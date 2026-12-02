@@ -27,7 +27,7 @@ Abra http://localhost:8000. Sem configurar nada, usa SQLite (`balcao.db`) e já 
 
 ## Publicar na Vercel
 
-1. Importe o repositório na Vercel (Framework: **Other**). O `vercel.json` manda `/api/*` para a função Python em `api/index.py`; a tela (`index.html`, `app.js`, `style.css`) é servida direto.
+1. Importe o repositório na Vercel (Framework: **FastAPI**). A Vercel detecta o FastAPI em `api/index.py` e ele atende a API e a tela (`index.html`, `app.js`, `style.css`).
 2. Em **Storage**, crie um banco **Neon (Postgres)** e conecte ao projeto. A variável `DATABASE_URL` (ou `POSTGRES_URL`) é criada sozinha e o Balcão passa a usar o Postgres.
 3. Variáveis opcionais:
 
