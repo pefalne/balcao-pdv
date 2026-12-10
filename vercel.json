@@ -34,5 +34,12 @@
     "deploymentEnabled": {
       "revisao-geral-entrecho": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://vendas.entrecho.com.br/",
+      "permanent": false
+    }
+  ]
 }
