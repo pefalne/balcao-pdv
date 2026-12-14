@@ -1,2 +1,2 @@
-fastapi==0.165.1
-psycopg[binary]==3.3.9
+fastapi==0.167.0
+psycopg[binary]==3.3.10
